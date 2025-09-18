@@ -1,0 +1,224 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Push Summit With ndraa and acaa</title>
+  <style>
+    :root{--glass: rgba(255,255,255,0.18);--glass-border: rgba(255,255,255,0.42);--accent: rgba(255,255,255,0.9)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#fff}
+    body{
+      background: url("https://files.catbox.moe/th62r6.png") no-repeat center center fixed;
+      background-size: cover;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow:hidden;
+    }/* PAGE LAYOUT */
+.page{height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+
+/* PAGE 1: 3-column layout (left images, center content, right images) */
+.page1-inner{width:100%;max-width:980px;display:flex;align-items:center;gap:20px}
+.side{width:24%;display:flex;flex-direction:column;gap:24px;align-items:center}
+.side img{width:120px;height:160px;object-fit:cover;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.45);animation:wiggle 2500ms ease-in-out infinite}
+.center{width:52%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{margin:0;font-size:1.4rem;line-height:1.1;text-align:center;white-space:pre-line}
+
+@keyframes wiggle{0%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}100%{transform:rotate(-2deg)}}
+
+/* bubble button style */
+.btn{appearance:none;border:2px solid var(--glass-border);background:var(--glass);padding:14px 28px;border-radius:999px;color:var(--accent);font-weight:600;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,0.35);transition:transform .18s ease,background .18s}
+.btn:active{transform:translateY(2px)}
+.main-btn{font-size:1.05rem;padding:16px 36px;letter-spacing:0.6px;animation:pulse 2400ms ease-in-out infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+/* center small text under button */
+.hint{margin-top:12px;font-size:0.9rem;color:rgba(255,255,255,0.8)}
+
+/* page2 */
+.page2-inner{width:100%;max-width:620px;margin:0 auto;padding:8px}
+.step{display:flex;flex-direction:column;align-items:center;gap:12px}
+.step .label{font-size:1.2rem}
+.input{width:84%;padding:12px;border-radius:10px;border:none;font-size:1rem;text-align:center}
+
+.controls{width:100%;display:flex;justify-content:center;margin-top:12px}
+.small-btn{padding:10px 20px;border-radius:22px;border:2px solid var(--glass-border);background:transparent;color:var(--accent);cursor:pointer}
+
+/* music toggle (floating) */
+.music-toggle{position:fixed;right:14px;top:12px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,0.14);background:rgba(0,0,0,0.18);backdrop-filter:blur(6px);cursor:pointer;font-size:18px}
+
+/* unmute overlay */
+.overlay{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.6);padding:18px;border-radius:12px;display:flex;gap:12px;align-items:center}
+.overlay.hidden{display:none}
+
+/* responsive */
+@media (max-width:720px){
+  .page1-inner{flex-direction:row;align-items:center}
+  .side{width:24%}
+  .side img{width:84px;height:110px}
+  .center{width:52%}
+  h1{font-size:1.05rem}
+  .page2-inner{padding:10px}
+}
+@media (max-width:520px){
+  .page1-inner{flex-direction:column;gap:18px}
+  .side{flex-direction:row;width:100%;justify-content:space-between;padding:0 8px}
+  .side img{width:86px;height:110px}
+  .center{width:100%}
+}
+
+  </style>
+</head>
+<body>
+  <!-- musik: mulai muted supaya browser tidak langsung blokir; kita coba unmute kemudian -->
+  <audio id="bgmusic" autoplay loop playsinline muted>
+    <source src="https://files.catbox.moe/yqzhnl.mp3" type="audio/mpeg">
+  </audio>  <!-- PAGE 1 -->  <main id="page1" class="page">
+    <div class="page1-inner">
+      <div class="side left">
+        <img src="https://files.catbox.moe/7thr1u.jpg" alt="foto1">
+        <img src="https://files.catbox.moe/7xfg2a.jpg" alt="foto2">
+      </div><div class="center">
+    <h1>𝑷𝒖𝒔𝒉 𝑺𝒖𝒎𝒎𝒊𝒕 𝑾𝒊𝒕𝒉\n𝒏𝒅𝒓𝒂𝒂 𝒂𝒏𝒅 𝒂𝒄𝒂𝒂 ˃ 𖥦 ˂</h1>
+    <div style="height:18px"></div>
+    <button class="btn main-btn" onclick="startAdventure()">ayoo kita ber petualangan</button>
+    <div class="hint">Tekan untuk lanjut ke isi daftar (musik akan tetap jalan)</div>
+  </div>
+
+  <div class="side right">
+    <img src="https://files.catbox.moe/aisbo6.jpg" alt="foto3">
+    <img src="https://files.catbox.moe/7thr1u.jpg" alt="foto4">
+  </div>
+</div>
+
+  </main>  <!-- PAGE 2 -->  <section id="page2" class="page" style="display:none;align-items:flex-start;padding-top:36px;overflow:auto">
+    <div class="page2-inner">
+      <h1 style="text-align:center;margin-bottom:18px;white-space:pre-line">𝑷𝒖𝒔𝒉 𝑺𝒖𝒎𝒎𝒊𝒕 𝑾𝒊𝒕𝒉\n𝒏𝒅𝒓𝒂𝒂 𝒂𝒏𝒅 𝒂𝒄𝒂𝒂 ˃ 𖥦 ˂</h1><div id="step1" class="step">
+    <div class="label">⋆𐙚 Map :</div>
+    <input id="mapInput" class="input" placeholder="Masukkan Map">
+    <div class="controls"><button class="btn small-btn" onclick="goStep(1)">Lanjut</button></div>
+  </div>
+
+  <div id="step2" class="step" style="display:none;margin-top:28px">
+    <div class="label">⋆𐙚 Time :</div>
+    <input id="timeInput" class="input" placeholder="Masukkan Waktu">
+    <div class="controls" style="gap:12px">
+      <button class="btn small-btn" onclick="backStep(2)">Kembali</button>
+      <button class="btn small-btn" onclick="goStep(2)">Lanjut</button>
+    </div>
+  </div>
+
+  <div id="step3" class="step" style="display:none;margin-top:28px">
+    <div class="label">⋆𐙚 On Mic (Call) or Typing :</div>
+    <input id="micInput" class="input" placeholder="Call / Typing">
+    <div class="controls" style="gap:12px;margin-bottom:18px">
+      <button class="btn small-btn" onclick="backStep(3)">Kembali</button>
+      <button class="btn small-btn" onclick="sendWhatsApp()">Kirim ke WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+  </section>  <!-- unmute overlay (jika browser menolak unmute otomatis) -->  <div id="unmuteOverlay" class="overlay hidden">
+    <div style="font-size:16px">Suara tidak otomatis aktif</div>
+    <button class="btn" onclick="enableSound()">Tap untuk nyalakan suara</button>
+  </div>  <!-- floating music control --><button id="musicToggle" class="music-toggle" title="Toggle musik" aria-label="toggle music">🔈</button>
+
+  <script>
+    const music = document.getElementById('bgmusic');
+    const unmuteOverlay = document.getElementById('unmuteOverlay');
+    const musicToggle = document.getElementById('musicToggle');
+
+    // coba jalankan & unmute setelah delay. jika gagal tampilkan overlay.
+    window.addEventListener('load', ()=>{
+      // Force play muted first (most browsers allow muted autoplay)
+      music.play().catch(()=>{});
+
+      // coba unmute setelah 800ms
+      setTimeout(()=>{
+        music.muted = false;
+        music.play().then(()=>{
+          updateMusicToggle();
+        }).catch((err)=>{
+          // jika gagal (kebutuhan user gesture), tampilkan overlay untuk minta klik
+          music.muted = true; // tetap muted
+          showUnmuteOverlay();
+          updateMusicToggle();
+        });
+      },800);
+    });
+
+    function showUnmuteOverlay(){
+      unmuteOverlay.classList.remove('hidden');
+    }
+    function enableSound(){
+      music.muted = false;
+      music.play().catch(()=>{});
+      unmuteOverlay.classList.add('hidden');
+      updateMusicToggle();
+    }
+
+    function toggleMusic(){
+      if(music.paused){
+        music.play().catch(()=>{});
+        music.muted = false;
+      } else {
+        music.pause();
+      }
+      updateMusicToggle();
+    }
+    function updateMusicToggle(){
+      if(music.paused || music.muted){
+        musicToggle.textContent = '🔈';
+      } else {
+        musicToggle.textContent = '🔊';
+      }
+    }
+    musicToggle.addEventListener('click', toggleMusic);
+
+    // page navigation
+    function startAdventure(){
+      document.getElementById('page1').style.display = 'none';
+      document.getElementById('page2').style.display = 'flex';
+      // ensure music is playing
+      music.play().catch(()=>{});
+      music.muted = false;
+      updateMusicToggle();
+      // scroll top for mobile
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function goStep(step){
+      if(step === 1){
+        // validate map maybe non-empty (optional)
+        const v = document.getElementById('mapInput').value.trim();
+        // auto proceed anyway
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'flex';
+      } else if(step === 2){
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('step3').style.display = 'flex';
+      }
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function backStep(step){
+      if(step === 2){
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('step1').style.display = 'flex';
+      } else if(step === 3){
+        document.getElementById('step3').style.display = 'none';
+        document.getElementById('step2').style.display = 'flex';
+      }
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function sendWhatsApp(){
+      const map = document.getElementById('mapInput').value || '-';
+      const time = document.getElementById('timeInput').value || '-';
+      const mic = document.getElementById('micInput').value || '-';
+      const message = `𝑷𝒖𝒔𝒉 𝑺𝒖𝒎𝒎𝒊𝒕 𝑾𝒊𝒕𝒉 ndraa and acaa ˃ 𖥦 ˂\n⋆𐙚 Map : ${map}\n⋆𐙚 Time : ${time}\n⋆𐙚 On Mic or Typing : ${mic}\n\nayo kita ber petualangan ke map yang lain 🌍🔥`;
+      const url = 'https://wa.me/62895406196907?text=' + encodeURIComponent(message);
+      window.open(url, '_blank');
+    }
+  </script></body>
+</html>
